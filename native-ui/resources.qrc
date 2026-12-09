@@ -1,0 +1,10 @@
+<RCC>
+  <qresource prefix="/icons">
+    <file alias="app.png">app.png</file>
+    <file alias="library.svg">icons/library.svg</file>
+    <file alias="converter.svg">icons/converter.svg</file>
+    <file alias="integrations.svg">icons/integrations.svg</file>
+    <file alias="activity.svg">icons/activity.svg</file>
+    <file alias="settings.svg">icons/settings.svg</file>
+  </qresource>
+</RCC>

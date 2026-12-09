@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PIXORA</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0e0f15;--side:#101119;--panel:#171923;--field:#11131b;--fg:#f4f2fa;--muted:#a3a0b4;--accent:#7c5cff;--accent2:#a34cff;--edge:#282a38;--good:#52d6a1;--bad:#ff768f}
+    :root[data-theme="light"]{color-scheme:light;--bg:#f5f3fb;--side:#eeecf6;--panel:#fff;--field:#f3f1f8;--fg:#211c2b;--muted:#726b80;--edge:#ddd9e8;--good:#128558;--bad:#c73350}
+    *{box-sizing:border-box}body{margin:0;width:650px;height:650px;overflow:hidden;background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-serif}
+    .app{height:100%;display:flex;background:radial-gradient(ellipse at 85% -25%,#7627ee22,transparent 48%),var(--bg)}
+    .side{width:162px;flex:0 0 162px;background:var(--side);border-right:1px solid var(--edge);padding:18px 11px 12px;display:flex;flex-direction:column}
+    .brandline{display:flex;align-items:center;gap:9px;padding:2px 9px 22px}.mark{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent2),var(--accent));font-size:14px;font-weight:900;color:#fff;box-shadow:0 5px 18px #7627ee55}.brand{font-size:15px;letter-spacing:.08em;font-weight:800}.by{font-size:9px;color:var(--muted);padding:0 10px 16px}
+    .navlabel{font-size:9px;color:var(--muted);letter-spacing:.13em;font-weight:700;padding:16px 10px 6px}.nav{width:100%;border:0;border-radius:9px;padding:10px 11px;margin:2px 0;background:transparent;color:var(--muted);font:600 11px "Segoe UI",sans-serif;text-align:left;cursor:pointer;transition:background .18s,color .18s,transform .18s}.nav:hover{background:var(--panel);color:var(--fg);transform:translateX(2px)}.nav.active{color:#fff;background:linear-gradient(105deg,#7627ee,#5831b9);box-shadow:0 5px 18px #7627ee35}
+    .sidefoot{margin-top:auto;border-top:1px solid var(--edge);padding:12px 9px 4px;color:var(--muted);font-size:9px;line-height:1.55}
+    .main{min-width:0;flex:1;display:flex;flex-direction:column;padding:20px 20px 12px}.head{min-height:50px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--edge);margin-bottom:12px}.head h1{font-size:17px;margin:0;letter-spacing:-.02em}.head p{font-size:10px;color:var(--muted);margin:4px 0 0}.conn{font-size:10px;margin-top:4px;white-space:nowrap}.ok{color:var(--good)}.error{color:var(--bad)}
+    .content{flex:1;min-height:0;overflow:auto;padding:0 3px 6px 0;scrollbar-color:var(--edge) transparent}.content[hidden]{display:none}.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:13px;margin:8px 0;box-shadow:0 10px 24px #00000012;animation:card-in .28s both;transition:transform .18s,border-color .18s,box-shadow .18s}.card:hover{border-color:#8b5cf655;box-shadow:0 12px 28px #0000001f}.stream-card{animation-delay:var(--delay,0ms)}@keyframes card-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    .title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{color:var(--muted);font-size:10px;margin:5px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}button.action{background:var(--field);color:var(--fg);border:1px solid var(--edge);border-radius:8px;padding:7px 10px;font:600 10px "Segoe UI",sans-serif;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}button.action:hover{transform:translateY(-1px);border-color:#9b69ff77;background:#7627ee18}button.action:active{transform:scale(.98)}button.primary{background:linear-gradient(115deg,var(--accent),#5725c9);border-color:transparent;color:#fff}.compact{padding:5px 8px!important}
+    h2{font-size:10px;color:var(--muted);margin:14px 1px 6px;letter-spacing:.02em}.field{display:flex;align-items:center;gap:8px;margin:10px 0}.field label{color:var(--muted);font-size:10px}.field input[type=number],.field input[type=password],.field input[type=text],select{background:var(--field);color:var(--fg);border:1px solid var(--edge);border-radius:7px;padding:8px;font:inherit}.field input[type=number]{width:100px}.field input[type=password],.field input[type=text]{flex:1;min-width:0}input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px}.rowtitle{font-size:11px;font-weight:700}.hint{color:var(--muted);font-size:10px;line-height:1.55}.empty{padding:9px 1px}.msg{min-height:34px;max-height:44px;overflow:auto;color:var(--muted);font-size:10px;padding:8px 2px 0}.msg.ok{color:var(--good)}.msg.error{color:var(--bad)}.sharecopy{margin-left:7px;color:var(--accent2);border:0;background:transparent;text-decoration:underline;cursor:pointer;font-size:10px}
+    .site-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.site-state{margin-top:5px}.permission-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:10px}.permission-row:last-child{border-bottom:0}.permission-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.swatches{display:flex;gap:9px;align-items:center;margin-top:8px}.swatch{width:25px;height:25px;border:2px solid #ffffff55;border-radius:50%;padding:0;cursor:pointer;transition:transform .16s,box-shadow .16s}.swatch:hover{transform:scale(1.16);box-shadow:0 0 0 3px #9b69ff44}.section-title{font-size:12px;font-weight:700;margin-bottom:5px}.badge-setting{display:flex;align-items:center;gap:8px;padding:4px 0}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brandline"><div class="mark">P</div><div class="brand">PIXORA</div></div>
+      <div class="by">VIDEO COMPANION</div>
+      <button class="nav active" data-page="Video">Video</button>
+      <div class="navlabel">PREFERENCES</div>
+      <button class="nav" data-page="General">General</button>
+      <button class="nav" data-page="Appearance">Appearance</button>
+      <button class="nav" data-page="Notifications">Notifications</button>
+      <button class="nav" data-page="Security">Security</button>
+      <div class="sidefoot">Local connection<br>Website access is opt-in</div>
+    </aside>
+    <main class="main">
+      <header class="head"><div><h1 id="heading">Video</h1><p id="subtitle">Send this page to PIXORA.</p></div><span id="conn" class="conn">Connecting…</span></header>
+
+      <section id="view-Video" class="content">
+        <article class="card">
+          <div class="title" id="ptitle">Current page</div><div class="sub" id="purl"></div>
+          <div class="field"><label for="downloadFormat">Save as</label><select id="downloadFormat"><option value="">Original format</option><option>MP4</option><option>MKV</option><option>WEBM</option><option>MOV</option><option>AVI</option><option>MP3</option><option>WAV</option><option>AAC</option><option>FLAC</option><option>M4A</option><option>OGG</option><option>OPUS</option><option>GIF</option></select></div>
+          <div class="buttons"><button class="action" data-a="play" data-k="page">Play in VLC</button><button class="action primary" data-a="quick_play" data-k="page">Play internally</button><button class="action" data-a="download" data-k="page">Download</button><button class="action" data-a="none" data-k="page">Share</button></div>
+        </article>
+        <article class="card"><div class="site-row"><div><div class="rowtitle">Stream detection on this site</div><div class="hint site-state" id="siteAccessState">Checking site access…</div></div><button id="siteAccessButton" class="action primary">Enable detection</button></div><div class="hint" style="margin-top:8px">PIXORA sees media requests only on sites you enable here. You can remove access in Security.</div></article>
+        <h2 id="dh">Checking detected streams…</h2><div id="list"></div>
+      </section>
+
+      <section id="view-General" class="content" hidden>
+        <article class="card"><div class="section-title">PIXORA desktop connection</div><div class="hint">The extension connects only to this computer. Change the port only if PIXORA uses a different local port.</div><div class="field"><label for="port">Local port</label><input id="port" type="number" min="1024" max="65535"><button class="action primary" id="savePort">Save</button></div></article>
+      </section>
+
+      <section id="view-Appearance" class="content" hidden>
+        <article class="card"><div class="section-title">Color theme</div><div class="field"><label for="theme">Theme</label><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></div><div class="rowtitle">Accent color</div><div class="swatches"><button class="swatch" aria-label="Violet" data-color="#7c5cff" style="background:#7c5cff"></button><button class="swatch" aria-label="Purple" data-color="#a34cff" style="background:#a34cff"></button><button class="swatch" aria-label="Blue" data-color="#1685e8" style="background:#1685e8"></button><button class="swatch" aria-label="Green" data-color="#17a673" style="background:#17a673"></button></div></article>
+      </section>
+
+      <section id="view-Notifications" class="content" hidden>
+        <article class="card"><label class="badge-setting"><input id="badge" type="checkbox"><span class="rowtitle">Show detected stream count</span></label><div class="hint">Display the number of detected media streams on the PIXORA toolbar icon.</div><div class="hint" style="margin-top:12px">Download progress and error details stay in the PIXORA desktop app.</div></article>
+      </section>
+
+      <section id="view-Security" class="content" hidden>
+        <article class="card"><div class="section-title">Pair with PIXORA</div><div class="hint" id="pairState">Checking pairing…</div><div class="field"><label for="pairPin">PIXORA PIN</label><input id="pairPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6-digit PIN"><button class="action primary" id="pairButton">Pair with PIXORA</button></div><button id="unpairButton" class="action" hidden>Unpair this browser</button><div class="hint" style="margin-top:9px">Enter the PIN shown in PIXORA Settings once. The PIN is not stored; a private token is saved in this browser instead.</div></article>
+        <article class="card"><div class="site-row"><div><div class="section-title">Website permissions</div><div class="hint" id="siteCount">Loading…</div></div></div><div id="sitePermissions"></div><div class="hint" style="margin-top:9px">Only the listed sites can be monitored for video streams. Remove access whenever you like.</div></article>
+        <article class="card"><div class="section-title">Local connection protection</div><div class="hint">The extension is paired to PIXORA with a local token. It cannot read the full media library. Stream lists are kept in temporary browser storage and cleared when a tab navigates.</div></article>
+      </section>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
